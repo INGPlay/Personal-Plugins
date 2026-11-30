@@ -90,6 +90,17 @@ Desktop이 그 플러그인의 자기 스킬을 조용히 드롭합니다(`READM
   `dependency-unsatisfied`. 설치하는 쪽에 의존성의 마켓플레이스가 미리 추가돼
   있어야 합니다.
 - `claude plugin prune` removes auto-installed deps once no plugin needs them.
+- Companion plugins the user may want to turn off on their own go in
+  `optionalDependencies` (same entry format as `dependencies`, Claude Code
+  2.1.331+). They install with the meta-plugin but can be disabled or
+  uninstalled individually, and a missing marketplace only leaves that one out
+  instead of failing the whole meta-plugin. Keep required plugins (e.g.
+  `dev-pack` in `dev-pack-bundle`) in `dependencies`.
+  사용자가 따로 끌 수 있어야 하는 동반 플러그인은 `optionalDependencies`에
+  `dependencies`와 같은 형식으로 선언합니다(Claude Code 2.1.331 이상). 메타
+  플러그인과 함께 설치되지만 하나씩 끄거나 지울 수 있습니다. 마켓플레이스가 없으면
+  그 플러그인만 빠집니다. 반드시 필요한 플러그인(예: `dev-pack-bundle`의 `dev-pack`)은
+  `dependencies`에 둡니다.
 
 ---
 
