@@ -120,8 +120,14 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 | `frontend-design` | `claude-plugins-official` |
 | `drawio` | `drawio` |
 
-외부 의존성은 `claude-plugins-official`, `drawio` 마켓플레이스를 미리
-추가해 둬야 자동으로 해결됩니다(`/plugin marketplace add jgraph/drawio-mcp`).
+`dev-pack`은 필수 의존성(`dependencies`)이고 나머지 외부 플러그인은 선택
+의존성(`optionalDependencies`)입니다. 선택 의존성도 번들과 함께 설치됩니다.
+다만 번들을 지우지 않고도 `/plugin disable`이나 `/plugin uninstall`로 하나씩 끄거나 지울
+수 있습니다. 외부 플러그인은 `claude-plugins-official`, `drawio` 마켓플레이스를
+미리 추가해 둬야 함께 설치됩니다(`/plugin marketplace add jgraph/drawio-mcp`).
+마켓플레이스를 추가하지 않았으면 그 플러그인만 빠졌다는 안내가 나오고 번들과
+`dev-pack`은 그대로 설치됩니다. Claude Code 2.1.331 미만에서는 선택 의존성 필드가
+무시되어 `dev-pack`만 설치됩니다.
 
 ```bash
 /plugin install dev-pack-bundle@Personal-Plugins
@@ -235,7 +241,8 @@ Personal-Plugins/
 직접 선언합니다.
 
 지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색)만 들어 있고 스킬이 없는 메타 플러그인 `dev-pack-bundle`과
-`dlc`가 `dependencies`로 다른 플러그인을 함께 설치합니다.
+`dlc`가 `dependencies`로 다른 플러그인을 함께 설치합니다. `dev-pack-bundle`은 외부
+동반 플러그인을 `optionalDependencies`로 선언해 하나씩 끄거나 지울 수 있게 합니다.
 
 > **스킬과 의존성을 나눈 이유.** 스킬을 담은 플러그인에 `dependencies`까지
 > 선언하면 Claude Desktop(CCD/SDK)이 그 플러그인의 스킬을 조용히 빼 버립니다(CLI는
