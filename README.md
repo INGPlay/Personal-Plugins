@@ -81,11 +81,13 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 
 | 스타일 | 설명 |
 | --- | --- |
-| `dev-pack:fluent-korean` | 조사·어미를 생략하지 않고 뜻이 분명한 한국어 문장으로 답하게 한다. Claude Code의 코딩 지침을 유지하므로 코딩 작업에 쓴다 |
+| `dev-pack:fluent-korean` | 조사·어미를 생략하지 않고 뜻이 분명한 한국어 문장으로, 요청에 맞는 분량만큼 답하게 한다. Claude Code의 코딩 지침을 유지하므로 코딩 작업에 쓴다 |
 | `dev-pack:fluent-korean-not-coding` | 위와 같은 지침에서 코딩 지침을 뺀 판. Claude가 코드를 직접 고치지 않는 작업에 쓴다 |
 
 [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean)(MIT)에서
-복사했습니다(`ce8683f`). 설치만으로는 적용되지 않으며 `/config`의 Output style에서
+복사했습니다(`ce8683f`). "응답 구성" 섹션은 원본에 없으며
+[NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)의 기본 페르소나를
+참고해 추가했습니다. 설치만으로는 적용되지 않으며 `/config`의 Output style에서
 고르거나 `/output-style dev-pack:fluent-korean`을 입력하면 다음 메시지부터
 적용됩니다. Claude Desktop의 Claude Code는 `/config`에 이 항목이 없으므로
 `settings.json`에 `"outputStyle": "dev-pack:fluent-korean"`을 지정합니다.
