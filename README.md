@@ -87,7 +87,8 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 [snflkd/fluent-korean](https://github.com/snflkd/fluent-korean)(MIT)에서
 복사했습니다(`ce8683f`). "응답 구성" 섹션은 원본에 없으며
 [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)의 기본 페르소나를
-참고해 추가했습니다. 설치만으로는 적용되지 않으며 `/config`의 Output style에서
+참고해 추가했습니다. "동작 범위" 5번 조항(한국어 대화에서는 영어 도구 출력도
+한국어로 전달)도 원본에 없는 추가 조항입니다. 설치만으로는 적용되지 않으며 `/config`의 Output style에서
 고르거나 `/output-style dev-pack:fluent-korean`을 입력하면 다음 메시지부터
 적용됩니다. Claude Desktop의 Claude Code는 `/config`에 이 항목이 없으므로
 `settings.json`에 `"outputStyle": "dev-pack:fluent-korean"`을 지정합니다.
