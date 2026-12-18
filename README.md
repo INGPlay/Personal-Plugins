@@ -230,6 +230,10 @@ Personal-Plugins/
 │           ├── git-bash-shell.md  # 세션 시작 시 주입하는 셸 규칙
 │           ├── check-bash-length.sh # 잘릴 길이의 Bash 명령 차단(Windows에서만)
 │           └── session-start.sh   # 규칙 출력·PYTHONUTF8=1 설정(Windows에서만)
+├── scripts/
+│   └── validate.sh                # 저장소 정합성 검사(매니페스트·참조·스크립트 문법)
+├── .github/workflows/
+│   └── validate.yml               # push·PR마다 validate.sh 실행
 ├── CLAUDE.md                      # Claude Code용 프로젝트 지침
 ├── CONTRIBUTING.md                # 스킬·에이전트·플러그인 추가 방법
 ├── LICENSE                        # MIT

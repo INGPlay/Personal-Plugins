@@ -31,3 +31,5 @@
   Korean; keep commands, code, and identifiers as they are.
 - When bumping a plugin's `version`, update both its `plugin.json` and its
   `marketplace.json` entry so they agree. Do not create git tags.
+- Run `bash scripts/validate.sh` after changing manifests, skills, agents, or
+  scripts, and fix every `FAIL` before committing. CI runs the same script.

@@ -199,3 +199,11 @@ Edit `plugins/<plugin>/.mcp.json` and ensure `plugin.json` has
 - Keep each plugin focused; prefer several small plugins over one giant one.
 - 플러그인·스킬 `name`은 **kebab-case**로 고유하게. 변경 시 `version`을 올리고,
   하나의 거대한 플러그인보다 작고 집중된 여러 플러그인을 선호하세요.
+- Run `bash scripts/validate.sh` before committing. CI runs the same script on
+  every push to `master` and every pull request.
+- 커밋하기 전에 `bash scripts/validate.sh`를 실행합니다(jq 필요). marketplace
+  항목과 플러그인 디렉터리의 대응, 두 매니페스트의 `version` 일치,
+  `<플러그인>:<이름>` 참조가 실제 스킬·에이전트·출력 스타일을 가리키는지, 셸
+  스크립트 문법, 보이지 않는 유니코드 문자를 확인하고 `claude` CLI가 있으면
+  `claude plugin validate`도 돌립니다. CI도 `master` push와 pull request마다 같은
+  스크립트를 실행합니다.
