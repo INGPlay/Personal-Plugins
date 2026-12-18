@@ -56,6 +56,32 @@ done < <(grep -rIoE --include='*.md' --include='*.json' --exclude-dir=results \
   "(^|[^A-Za-z0-9_-])($NAMES_RE):[A-Za-z0-9_-]+" plugins CLAUDE.md README.md CONTRIBUTING.md |
   sed -E "s/^([^:]*):.*(($NAMES_RE):[A-Za-z0-9_-]+)\$/\\1:\\2/" | sort -u)
 
+section "스킬·에이전트·출력 스타일 frontmatter"
+# claude plugin validate는 frontmatter나 description이 없어도 경고만 내고 통과한다.
+# description이 없으면 Claude가 그 스킬을 목록에서 보지 못한다.
+check_frontmatter() { # <파일> <기대하는 name>
+  awk -v want="$2" '
+    NR == 1 { if ($0 != "---") { print "frontmatter 없음"; bad = 1; exit } next }
+    $0 == "---" { closed = 1; exit }
+    /^name:/ { n = $0; sub(/^name:[ \t]*/, "", n); gsub(/["\047\r]/, "", n) }
+    /^description:/ { d = $0; sub(/^description:[ \t]*/, "", d); gsub(/["\047\r]/, "", d) }
+    END {
+      if (bad) exit 1
+      if (!closed) { print "frontmatter가 ---로 닫히지 않음"; exit 1 }
+      if (n != want) { print "name이 \"" want "\"가 아님 (" n ")"; exit 1 }
+      # 여러 줄 description(>-, |)은 첫 줄이 기호뿐이어도 있는 것으로 본다.
+      if (d == "") { print "description 없음"; exit 1 }
+    }' "$1"
+}
+for f in plugins/*/skills/*/SKILL.md; do
+  [ -e "$f" ] || continue
+  out=$(check_frontmatter "$f" "$(basename "$(dirname "$f")")") || fail "$f: $out"
+done
+for f in plugins/*/agents/*.md plugins/*/output-styles/*.md; do
+  [ -e "$f" ] || continue
+  out=$(check_frontmatter "$f" "$(basename "$f" .md)") || fail "$f: $out"
+done
+
 section "셸 스크립트 문법(bash -n)"
 while IFS= read -r f; do
   out=$(bash -n "$f" 2>&1) || fail "$f: $out"
