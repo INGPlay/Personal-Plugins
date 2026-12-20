@@ -34,13 +34,13 @@ SECRET_RE='-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|(^|[^A-Za-z0-9])s
 
 # 추가된 줄을 "파일<TAB>줄 번호<TAB>내용"으로 뽑는다. HEAD가 없으면(첫 커밋 전) staged와 unstaged를 따로 본다.
 # diff.noprefix 같은 사용자 설정과 무관하게 경로 앞에 b/가 붙도록 접두사를 고정한다.
-DIFF_OPTS='-U0 --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/'
+DIFF_OPTS=(-U0 --no-color --no-ext-diff --src-prefix=a/ --dst-prefix=b/)
 added_lines() {
   if git rev-parse -q --verify HEAD >/dev/null; then
-    G diff HEAD $DIFF_OPTS
+    G diff HEAD "${DIFF_OPTS[@]}"
   else
-    G diff --cached $DIFF_OPTS
-    G diff $DIFF_OPTS
+    G diff --cached "${DIFF_OPTS[@]}"
+    G diff "${DIFF_OPTS[@]}"
   fi | awk '
     # "+++ " 줄은 파일 머리(diff --git 뒤, 첫 @@ 앞)에서만 경로로 본다. 본문의 "++ "로 시작하는 추가 줄과 구분한다.
     # 공백이 든 경로 뒤에는 git이 탭을 붙인다.
