@@ -73,6 +73,7 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 | --- | --- |
 | `implementer` | `subagent-delegation`의 구현 담당. 현재 작업 트리에서 소유 파일만 고쳐 태스크 하나를 구현·검증한다. 커밋은 오케스트레이터가 한다 |
 | `task-reviewer` | `subagent-delegation`의 리뷰 담당. 작업 트리에 남은 소유 파일의 diff를 스펙 준수와 품질 기준으로 판정하며 코드는 고치지 않는다 |
+| `advisor` | 작업 방향에 대한 제2의 의견을 주는 읽기 전용 자문 담당. 설계를 확정하기 전이나 같은 문제가 반복해서 풀리지 않을 때 관련 코드를 직접 읽고 하나의 방향을 추천한다. 기본 모델은 `opus`다 |
 
 설치 후에는 자연어("기능 추가해줘", "버그 고쳐줘", "커밋해줘" 등)나 슬래시
 명령(`/dev-pack:feature-develop` 등)으로 스킬을 실행합니다.
@@ -181,6 +182,7 @@ Personal-Plugins/
 │   │   │   └── plugin.json        # 플러그인 매니페스트
 │   │   ├── LICENSE                # MIT(플러그인 단독 설치용 사본)
 │   │   ├── agents/                # 서브에이전트(자동 검색)
+│   │   │   ├── advisor.md
 │   │   │   ├── implementer.md
 │   │   │   └── task-reviewer.md
 │   │   ├── output-styles/         # 출력 스타일(자동 검색)
@@ -306,23 +308,6 @@ Doc reader : pdftotext (pdf), markitdown (docx/pptx/xlsx), hwp5txt (hwp only, no
 
 @andrej-karpathy-skills.md
 ```
-
-### Advisor 설정
-
-[advisor](https://code.claude.com/docs/en/advisor)는 더 강한 모델이 대화 전체를
-보고 작업 방향을 검토해 주는 Claude Code 기능입니다. 플러그인 `settings.json`은
-`advisorModel` 키를 무시하기 때문에 이 저장소의 플러그인으로는 켤 수 없습니다.
-사용자가 직접 설정해야 합니다.
-
-```
-/advisor fable     # 사용자 설정(advisorModel)에 저장되어 이후 세션에도 유지됩니다
-/advisor off       # 끕니다
-claude --advisor fable  # 이번 세션에만 적용합니다
-```
-
-- Anthropic API에서만 동작하며 Bedrock, Vertex AI, Foundry에서는 쓸 수 없습니다.
-- advisor 모델은 메인 모델과 같거나 더 높은 등급이어야 합니다.
-- 서브에이전트는 메인 세션에 설정된 advisor를 그대로 물려받습니다.
 
 ### 컨텍스트 압축 도구를 쓰지 않는 이유
 
