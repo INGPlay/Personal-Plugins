@@ -35,35 +35,23 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 
 | 플러그인 | 설명 |
 | --- | --- |
-| [`dev-pack`](#dev-pack) | 기능 개발·변경, 버그 수정, 리팩터링 절차와 커밋·문서 작성 스킬, 한국어 출력 스타일 |
-| [`dev-pack-bundle`](#dev-pack-bundle) | `dev-pack`과 그 절차에서 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인 |
+| [`dev-pack`](#dev-pack) | 코드 변경 규칙과 커밋·README 작성·기술 문서 문체 스킬, 자문 서브에이전트, 한국어 출력 스타일 |
+| [`dev-pack-bundle`](#dev-pack-bundle) | `dev-pack`과 함께 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인 |
 | [`dlc`](#dlc) | OpenAI `codex` 플러그인을 의존성으로 받아 오는 메타 플러그인 |
 | [`dev-env-windows`](#dev-env-windows) | Windows 11 + Git Bash 환경용 셸 규칙과 `PYTHONUTF8=1`을 세션 시작 시 적용하고 잘릴 길이의 Bash 명령을 차단하는 훅 |
 
 ### `dev-pack`
 
 개발 워크플로 패키지입니다. 아래 스킬을 직접 제공하며 `dependencies`는 없습니다.
-절차에서 쓰는 외부 플러그인까지 한 번에 받으려면 [`dev-pack-bundle`](#dev-pack-bundle)
+함께 쓰는 외부 플러그인까지 한 번에 받으려면 [`dev-pack-bundle`](#dev-pack-bundle)
 메타 플러그인을 설치하세요.
 
-절차 스킬:
+스킬:
 
 | 스킬 | 설명 |
 | --- | --- |
-| `feature-develop` | 기능 개발 절차: 탐색 → 작성 → 검증(반복) → `/simplify`·재검증(작은 변경은 생략) → `/code-review` 실행 → 커밋 |
-| `feature-change` | 기능 변경 절차: 탐색·의존처 파악 → 호환성 결정 → 변경 → 테스트·문서 갱신 → 검증(반복) → 의존처 목록과 실제 변경 대조 → `/simplify`·재검증(작은 변경은 생략) → `/code-review` 실행 → 커밋 |
-| `bug-fix` | 버그 수정 절차: 탐색 → 재현·원인 → 수정 → 검증(반복) → `/code-review` 실행 → 커밋 |
-| `refactoring` | 리팩터링 절차: 탐색 → 안전망 → 변경 → 동작 동일 확인(반복) → `/simplify`·재확인(작은 변경은 생략) → `/code-review` 실행 → 커밋 |
-| `codebase-exploration` | 코드를 고치지 않고 구조·흐름·영향 범위를 파악한다. 위 절차들의 공통 1단계 |
-| `behavior-check` | build/lint/test와 `/run`으로 바뀐 코드가 실제로 도는지 확인하고 실패하면 수정 단계로 되돌린다. 위 절차들의 공통 검증 단계(통과 기준은 절차마다 다르다) |
-| `subagent-delegation` | 큰 작업을 태스크로 나눠 서브에이전트에게 맡긴다. 계획 승인 → 현재 작업 트리에서 태스크별 구현(기본은 순차, 검증이 독립적이면 병렬) → 태스크 리뷰·수정 루프 → 태스크별 커밋 → 최종 검증 → 호출한 절차가 정해 두었으면 `/simplify`·재검증. 기능 개발·기능 변경·리팩터링·버그 수정(원인 확정 후)의 코드 작성 단계에서 규모가 크면 호출된다 |
-
-보조 스킬:
-
-| 스킬 | 설명 |
-| --- | --- |
-| `commit` | 변경사항을 conventional commit(`type: 한국어 설명`)으로 커밋한다. 커밋 전에 민감 파일과, 추가된 줄의 디버깅 잔재·비밀값 후보를 위치만 보여 확인한다. 위 절차들이 `/code-review`를 마친 뒤 커밋 단계에서 쓴다 |
-| `ask` | 값 하나·위치 하나처럼 한 지점에서 끝나는 코드베이스 질문에 코드 근거(`file:line`)를 들어 답한다. 여러 파일에 걸친 흐름·영향도 질문은 `codebase-exploration`이 맡는다. 모호한 질문은 선택지로 좁혀 묻고 코드는 고치지 않는다 |
+| `code-change` | 기능 추가·변경, 버그 수정, 리팩터링에서 지킬 규칙. 재현되지 않는 버그나 호환성이 깨지는 변경은 고치기 전에 묻고, 커밋 전에 `/simplify`(버그 수정과 작은 변경은 생략)와 `/code-review`를 실행한다 |
+| `commit` | 변경사항을 conventional commit(`type: 한국어 설명`)으로 커밋한다. 커밋 전에 민감 파일과, 추가된 줄의 디버깅 잔재·비밀값 후보를 위치만 보여 확인한다. `code-change`가 커밋 단계에서 쓴다 |
 | `readme-writer` | 저장소를 직접 읽어 사실에 근거한 `README.md`를 작성·갱신한다. 한국어 본문은 `technical-writing`으로 다듬는다 |
 | `technical-writing` | 한글 기술 문서·보고서·양식 문구에서 번역투와 AI 티를 걷어내고 문체를 하나로 맞춘다. 결함리포트 응답처럼 엑셀/표 셀에 들어가는 개조식 규칙도 담았다. [joshyeom/technical-writing-ko](https://github.com/joshyeom/technical-writing-ko)(MIT) 기반 |
 
@@ -71,12 +59,10 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 
 | 에이전트 | 설명 |
 | --- | --- |
-| `implementer` | `subagent-delegation`의 구현 담당. 현재 작업 트리에서 소유 파일만 고쳐 태스크 하나를 구현·검증한다. 커밋은 오케스트레이터가 한다 |
-| `task-reviewer` | `subagent-delegation`의 리뷰 담당. 작업 트리에 남은 소유 파일의 diff를 스펙 준수와 품질 기준으로 판정하며 코드는 고치지 않는다 |
 | `advisor` | 작업 방향을 검토해 제2의 의견을 주는 읽기 전용 자문 담당. 설계를 확정하기 전이나 같은 문제가 반복해서 풀리지 않을 때 관련 코드를 직접 읽고 하나의 방향을 추천한다. 기본 모델은 `opus`다 |
 
 설치 후에는 자연어("기능 추가해줘", "버그 고쳐줘", "커밋해줘" 등)나 슬래시
-명령(`/dev-pack:feature-develop` 등)으로 스킬을 실행합니다.
+명령(`/dev-pack:code-change` 등)으로 스킬을 실행합니다.
 
 출력 스타일:
 
@@ -108,7 +94,7 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 
 ### `dev-pack-bundle`
 
-`dev-pack`과 그 절차에서 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인입니다.
+`dev-pack`과 함께 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인입니다.
 자체 스킬이 없어서 스킬 등록 버그의 영향을 받지 않습니다. 스킬만 필요하면
 `dev-pack`을, 도구까지 모두 필요하면 이 번들을 설치하세요.
 
@@ -182,30 +168,18 @@ Personal-Plugins/
 │   │   │   └── plugin.json        # 플러그인 매니페스트
 │   │   ├── LICENSE                # MIT(플러그인 단독 설치용 사본)
 │   │   ├── agents/                # 서브에이전트(자동 검색)
-│   │   │   ├── advisor.md
-│   │   │   ├── implementer.md
-│   │   │   └── task-reviewer.md
+│   │   │   └── advisor.md
 │   │   ├── output-styles/         # 출력 스타일(자동 검색)
 │   │   │   ├── fluent-korean.md
 │   │   │   ├── fluent-korean-not-coding.md
 │   │   │   └── LICENSE-fluent-korean
 │   │   └── skills/                # 스킬(자동 검색)
-│   │       ├── feature-develop/
-│   │       ├── feature-change/
-│   │       ├── bug-fix/
-│   │       ├── refactoring/
-│   │       ├── codebase-exploration/
-│   │       ├── behavior-check/
-│   │       │   ├── SKILL.md
-│   │       │   └── scripts/
-│   │       │       └── detect.sh
-│   │       ├── subagent-delegation/
+│   │       ├── code-change/
 │   │       │   └── SKILL.md
 │   │       ├── commit/
 │   │       │   ├── SKILL.md
 │   │       │   └── scripts/
 │   │       │       └── precheck.sh
-│   │       ├── ask/
 │   │       ├── readme-writer/
 │   │       │   ├── SKILL.md
 │   │       │   ├── assets/

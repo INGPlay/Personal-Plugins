@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: "fd-05-simplify"
-context:
-  scaffold_script: "./setup.sh"
