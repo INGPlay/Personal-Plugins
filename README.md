@@ -17,8 +17,8 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 # 로컬 클론에서 추가할 때:  /plugin marketplace add ./Personal-Plugins
 
 # 2. 플러그인 설치
-/plugin install dev-pack@Personal-Plugins          # 스킬만
-/plugin install dev-pack-bundle@Personal-Plugins   # 스킬 + 동반 플러그인
+/plugin install dev-pack@Personal-Plugins          # 스킬·서브에이전트·출력 스타일
+/plugin install dev-pack-bundle@Personal-Plugins   # dev-pack + 동반 플러그인
 
 # 관리
 /plugin marketplace list
@@ -143,7 +143,7 @@ Windows 11 + Git Bash 환경에 맞춰 Claude Code의 셸 사용 방식을 정�
 플러그인입니다. 스킬 없이 `SessionStart` 훅(`hooks/session-start.sh`)과 `PreToolUse` 훅(`hooks/check-bash-length.sh`)으로
 동작합니다.
 
-- `hooks/git-bash-shell.md`의 셸 규칙(Git Bash 우선 사용, Git Bash 경로 형식, LF 줄바꿈, Bash 명령 길이 제한)을 세션 컨텍스트에 넣습니다.
+- `hooks/git-bash-shell.md`의 셸 규칙(Git Bash 우선 사용, Git Bash 경로 형식과 경로 자동 변환 주의점, LF 줄바꿈, Bash 명령 길이 제한)을 세션 컨텍스트에 넣습니다.
 - `CLAUDE_ENV_FILE`에 `PYTHONUTF8=1`을 한 번만 기록해, 이후 Bash 명령에서 Python의 한글 입출력이 cp949로 깨지지 않게 합니다.
 - `CLAUDE_ENV_FILE`에 `python` 래퍼 함수를 한 번만 기록해, `PYTHONUTF8`을 무시하는 `python -I`에서도 `-X utf8`로 한글이 깨지지 않게 합니다.
 - `CLAUDE_ENV_FILE`에 `pdftotext` 래퍼 함수를 한 번만 기록해, xpdf 계열 `pdftotext`가 한글을 출력하지 못하는 문제(기본 인코딩 Latin1)를 `-enc UTF-8`로 막습니다.
@@ -170,6 +170,7 @@ Personal-Plugins/
 │   │   ├── LICENSE                # MIT(플러그인 단독 설치용 사본)
 │   │   ├── agents/                # 서브에이전트(자동 검색)
 │   │   │   └── advisor.md
+│   │   ├── evals/                 # 스킬 평가 케이스(claude plugin eval용)
 │   │   ├── output-styles/         # 출력 스타일(자동 검색)
 │   │   │   ├── fluent-korean.md
 │   │   │   ├── fluent-korean-not-coding.md
@@ -224,7 +225,7 @@ Personal-Plugins/
 루트에서 **자동 검색**되고 `hooks/`와 `.mcp.json`은 각 플러그인의 `plugin.json`에
 직접 선언합니다.
 
-지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색)만 들어 있고 스킬이 없는 메타 플러그인 `dev-pack-bundle`과
+지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색), 평가 케이스(`evals/`)가 들어 있고 스킬이 없는 메타 플러그인 `dev-pack-bundle`과
 `dlc`가 `dependencies`로 다른 플러그인을 함께 설치합니다. `dev-pack-bundle`은 외부
 동반 플러그인을 `optionalDependencies`로 선언해 하나씩 끄거나 지울 수 있게 합니다.
 
@@ -300,3 +301,16 @@ Doc reader : pdftotext (pdf), markitdown (docx/pptx/xlsx), hwp5txt (hwp only, no
 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
 `plugins/` 아래 기존 플러그인을 복사해 이름을 바꾸고 매니페스트를 고친 뒤
 `.claude-plugin/marketplace.json`에 새 플러그인을 등록합니다.
+
+커밋하기 전에 정합성 검사를 실행합니다. `jq`가 필요하며 CI도 같은 스크립트를 실행합니다.
+
+```bash
+bash scripts/validate.sh
+```
+
+---
+
+## 라이선스
+
+이 저장소에는 [MIT 라이선스](LICENSE)를 적용합니다. 외부 저장소를 바탕으로 만든 `technical-writing` 스킬과
+`fluent-korean` 출력 스타일의 원본 라이선스(MIT)는 각 폴더의 `LICENSE-*` 파일에 있습니다.
