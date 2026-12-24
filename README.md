@@ -145,6 +145,7 @@ Windows 11 + Git Bash 환경에 맞춰 Claude Code의 셸 사용 방식을 정�
 
 - `hooks/git-bash-shell.md`의 셸 규칙(Git Bash 우선 사용, Git Bash 경로 형식, LF 줄바꿈, Bash 명령 길이 제한)을 세션 컨텍스트에 넣습니다.
 - `CLAUDE_ENV_FILE`에 `PYTHONUTF8=1`을 한 번만 기록해, 이후 Bash 명령에서 Python의 한글 입출력이 cp949로 깨지지 않게 합니다.
+- `CLAUDE_ENV_FILE`에 `python` 래퍼 함수를 한 번만 기록해, `PYTHONUTF8`을 무시하는 `python -I`에서도 `-X utf8`로 한글이 깨지지 않게 합니다.
 - `CLAUDE_ENV_FILE`에 `pdftotext` 래퍼 함수를 한 번만 기록해, xpdf 계열 `pdftotext`가 한글을 출력하지 못하는 문제(기본 인코딩 Latin1)를 `-enc UTF-8`로 막습니다.
 - Bash 명령마다 입력 JSON의 길이를 추정해, `bash -c` 문자열이 8,186자에서 잘릴 만큼 긴 명령을 실행 전에 차단합니다.
 
