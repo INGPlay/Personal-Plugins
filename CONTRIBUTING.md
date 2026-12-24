@@ -40,17 +40,16 @@ How to add components to this marketplace.
 
 A **meta-plugin** declares `dependencies` on other plugins so installing it
 pulls them all in. Use this to group external plugins into a single install. A
-plugin that ships skills must **not** also declare `dependencies` — Claude
-Desktop silently drops that plugin's own skills (see the `dev-pack-bundle`
-section in `README.md`). Keep them apart: `dev-pack` carries the workflow skills, and the
-skill-less `dev-pack-bundle` carries the `dependencies`.
+plugin that ships skills must declare companion plugins in
+`optionalDependencies`, **not** `dependencies`: one unsatisfied entry in
+`dependencies` keeps the whole plugin, skills included, from loading. `dev-pack`
+is the example.
 
 메타 플러그인은 `dependencies`로 다른 플러그인들을 선언해, 설치 한 번으로 여러
 플러그인을 함께 끌어옵니다. 외부 플러그인을 하나로 묶을 때 사용합니다. 스킬을
-포함하는 플러그인은 `dependencies`를 **함께 선언하면 안 됩니다** — Claude
-Desktop이 그 플러그인의 자기 스킬을 조용히 드롭합니다(`README.md`의 `dev-pack-bundle`
-절 참고). 둘은 분리합니다 — `dev-pack`이 워크플로 스킬을, 스킬이 없는
-`dev-pack-bundle`이 `dependencies`를 담당합니다.
+포함하는 플러그인은 동반 플러그인을 `dependencies`가 **아니라**
+`optionalDependencies`에 선언합니다. `dependencies`는 하나라도 충족되지 않으면
+스킬을 포함한 플러그인 전체가 로드되지 않습니다. `dev-pack`이 그 예입니다.
 
 1. Create `plugins/<name>/.claude-plugin/plugin.json` with a `dependencies`
    array. Each entry is a plugin name, or an object when it lives in another
@@ -94,13 +93,11 @@ Desktop이 그 플러그인의 자기 스킬을 조용히 드롭합니다(`READM
   `optionalDependencies` (same entry format as `dependencies`, Claude Code
   2.1.331+). They install with the meta-plugin but can be disabled or
   uninstalled individually, and a missing marketplace only leaves that one out
-  instead of failing the whole meta-plugin. Keep required plugins (e.g.
-  `dev-pack` in `dev-pack-bundle`) in `dependencies`.
+  instead of failing the whole meta-plugin.
   사용자가 따로 끌 수 있어야 하는 동반 플러그인은 `optionalDependencies`에
   `dependencies`와 같은 형식으로 선언합니다(Claude Code 2.1.331 이상). 메타
   플러그인과 함께 설치되지만 하나씩 끄거나 지울 수 있습니다. 마켓플레이스가 없으면
-  그 플러그인만 빠집니다. 반드시 필요한 플러그인(예: `dev-pack-bundle`의 `dev-pack`)은
-  `dependencies`에 둡니다.
+  그 플러그인만 빠집니다.
 
 ---
 

@@ -17,8 +17,7 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 # 로컬 클론에서 추가할 때:  /plugin marketplace add ./Personal-Plugins
 
 # 2. 플러그인 설치
-/plugin install dev-pack@Personal-Plugins          # 스킬·서브에이전트·출력 스타일
-/plugin install dev-pack-bundle@Personal-Plugins   # dev-pack + 동반 플러그인
+/plugin install dev-pack@Personal-Plugins   # 스킬·서브에이전트·출력 스타일 + 동반 플러그인
 
 # 관리
 /plugin marketplace list
@@ -35,15 +34,13 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 
 | 플러그인 | 설명 |
 | --- | --- |
-| [`dev-pack`](#dev-pack) | 코드 변경 규칙과 커밋·README 작성·기술 문서 문체 스킬, 자문 서브에이전트, 한국어 출력 스타일 |
-| [`dev-pack-bundle`](#dev-pack-bundle) | `dev-pack`과 함께 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인 |
+| [`dev-pack`](#dev-pack) | 코드 변경 규칙과 커밋·README 작성·기술 문서 문체 스킬, 자문 서브에이전트, 한국어 출력 스타일. 함께 쓰는 외부 플러그인도 같이 설치한다 |
 | [`dev-env-windows`](#dev-env-windows) | Windows 11 + Git Bash 환경용 셸 규칙과 `PYTHONUTF8=1`을 세션 시작 시 적용하고 잘릴 길이의 Bash 명령을 차단하는 훅 |
 
 ### `dev-pack`
 
-개발 워크플로 패키지입니다. 아래 스킬을 직접 제공하며 `dependencies`는 없습니다.
-함께 쓰는 외부 플러그인까지 한 번에 받으려면 [`dev-pack-bundle`](#dev-pack-bundle)
-메타 플러그인을 설치하세요.
+개발 워크플로 패키지입니다. 아래 스킬·서브에이전트·출력 스타일을 제공하고 함께
+쓰는 외부 플러그인도 같이 설치합니다.
 
 스킬:
 
@@ -91,17 +88,10 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 > 예약 작업과 `/loop`에서는 실행 전에 확인을 요청합니다. 확인 없이 실행하려면
 > `permissions.allow`에 `Skill(dev-pack:commit)`을 추가합니다.
 
-### `dev-pack-bundle`
-
-`dev-pack`과 함께 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인입니다.
-자체 스킬이 없어서 스킬 등록 버그의 영향을 받지 않습니다. 스킬만 필요하면
-`dev-pack`을, 도구까지 모두 필요하면 이 번들을 설치하세요.
-
-함께 설치되는 플러그인:
+동반 플러그인:
 
 | 플러그인 | 마켓플레이스 |
 | --- | --- |
-| `dev-pack` | `Personal-Plugins` |
 | `context7` | `claude-plugins-official` |
 | `security-guidance` | `claude-plugins-official` |
 | `playwright` | `claude-plugins-official` |
@@ -109,18 +99,12 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 | `frontend-design` | `claude-plugins-official` |
 | `drawio` | `drawio` |
 
-`dev-pack`은 필수 의존성(`dependencies`)이고 나머지 외부 플러그인은 선택
-의존성(`optionalDependencies`)입니다. 선택 의존성도 번들과 함께 설치됩니다.
-다만 번들을 지우지 않고도 `/plugin disable`이나 `/plugin uninstall`로 하나씩 끄거나 지울
-수 있습니다. 외부 플러그인은 `claude-plugins-official`, `drawio` 마켓플레이스를
-미리 추가해 둬야 함께 설치됩니다(`/plugin marketplace add jgraph/drawio-mcp`).
-마켓플레이스를 추가하지 않았으면 그 플러그인만 빠졌다는 안내가 나오고 번들과
-`dev-pack`은 그대로 설치됩니다. Claude Code 2.1.331 미만에서는 선택 의존성 필드가
-무시되어 `dev-pack`만 설치됩니다.
-
-```bash
-/plugin install dev-pack-bundle@Personal-Plugins
-```
+선택 의존성(`optionalDependencies`)이라 `dev-pack`과 함께 설치되지만, 필요 없는
+것은 `/plugin disable`이나 `/plugin uninstall`로 하나씩 끄거나 지울 수 있습니다.
+`claude-plugins-official`, `drawio` 마켓플레이스를 미리 추가해 둬야 함께
+설치됩니다(`/plugin marketplace add jgraph/drawio-mcp`). 마켓플레이스를 추가하지
+않았으면 그 플러그인만 빠지고 `dev-pack`은 그대로 설치됩니다. Claude Code
+2.1.331 미만에서는 선택 의존성 필드가 무시되어 `dev-pack`만 설치됩니다.
 
 ### `dev-env-windows`
 
@@ -149,7 +133,7 @@ Personal-Plugins/
 ├── .claude-plugin/
 │   └── marketplace.json           # 마켓플레이스 매니페스트(전체 플러그인 목록)
 ├── plugins/
-│   ├── dev-pack/                  # 플러그인(스킬·에이전트·출력 스타일, 의존성 없음)
+│   ├── dev-pack/                  # 플러그인(스킬·에이전트·출력 스타일, 동반 플러그인 의존성)
 │   │   ├── .claude-plugin/
 │   │   │   └── plugin.json        # 플러그인 매니페스트
 │   │   ├── LICENSE                # MIT(플러그인 단독 설치용 사본)
@@ -178,9 +162,6 @@ Personal-Plugins/
 │   │           ├── LICENSE-technical-writing-ko
 │   │           └── scripts/
 │   │               └── scan.sh
-│   ├── dev-pack-bundle/           # 메타 플러그인(dev-pack + 동반 플러그인, 스킬 없음)
-│   │   └── .claude-plugin/
-│   │       └── plugin.json        # 플러그인 매니페스트(의존성만)
 │   └── dev-env-windows/           # 훅 플러그인(Windows + Git Bash 환경)
 │       ├── .claude-plugin/
 │       │   └── plugin.json        # 플러그인 매니페스트(hooks 선언)
@@ -207,15 +188,13 @@ Personal-Plugins/
 루트에서 **자동 검색**되고 `hooks/`와 `.mcp.json`은 각 플러그인의 `plugin.json`에
 직접 선언합니다.
 
-지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색), 평가 케이스(`evals/`)가 들어 있고 스킬이 없는 메타 플러그인 `dev-pack-bundle`이
-`dependencies`로 다른 플러그인을 함께 설치합니다. `dev-pack-bundle`은 외부
-동반 플러그인을 `optionalDependencies`로 선언해 하나씩 끄거나 지울 수 있게 합니다.
+지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색), 평가 케이스(`evals/`)가 들어 있습니다. 외부
+동반 플러그인은 `plugin.json`의 `optionalDependencies`로 선언해 하나씩 끄거나 지울 수 있게 합니다.
 
-> **스킬과 의존성을 나눈 이유.** 스킬을 담은 플러그인에 `dependencies`까지
-> 선언하면 Claude Desktop(CCD/SDK)이 그 플러그인의 스킬을 조용히 빼 버립니다(CLI는
-> 해당 없음). 그래서 스킬은 `dev-pack`에만 두고 의존성은 두지 않았습니다.
-> `dev-pack`과 동반 플러그인을 끌어오는 `dependencies`는 스킬 없는 메타 플러그인
-> `dev-pack-bundle`이 맡습니다.
+> **동반 플러그인을 `dependencies`에 두지 않는 이유.** `dependencies`에 적은
+> 플러그인이 하나라도 충족되지 않으면 `dev-pack` 전체가 로드되지 않아 스킬도 모두
+> 사라집니다. `optionalDependencies`는 충족되지 않아도 `dev-pack`이 그대로
+> 로드됩니다.
 
 ---
 
