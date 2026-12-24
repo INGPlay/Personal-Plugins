@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 저장소 정합성 검사. 사용: bash scripts/validate.sh
 # CLAUDE.md의 수동 규칙과 claude plugin validate가 잡지 못하는 것을 확인한다.
-# 필요: jq, GNU grep(-P). claude CLI가 있으면 claude plugin validate도 돌린다.
+# 필요: jq, GNU grep(-P). shellcheck와 claude CLI가 있으면 shellcheck와 claude plugin validate도 돌린다.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 
@@ -86,6 +86,15 @@ section "셸 스크립트 문법(bash -n)"
 while IFS= read -r f; do
   out=$(bash -n "$f" 2>&1) || fail "$f: $out"
 done < <(find plugins scripts -name '*.sh' -not -path '*/evals/results/*')
+
+section "shellcheck"
+# SC2016 제외: 셸 코드를 작은따옴표 문자열 그대로 기록하는 훅이 있다.
+if command -v shellcheck >/dev/null; then
+  out=$(find plugins scripts -name '*.sh' -not -path '*/evals/results/*' -exec shellcheck -e SC2016 {} + 2>&1) ||
+    fail "$out"
+else
+  echo "(shellcheck 없음: 건너뜀)"
+fi
 
 section "보이지 않는 문자·양방향 제어 문자"
 # 사람 눈에 보이지 않는 문자로 지시를 숨기거나 코드를 다르게 읽히게 만드는 것을 막는다.

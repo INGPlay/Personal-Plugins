@@ -206,6 +206,6 @@ Edit `plugins/<plugin>/.mcp.json` and ensure `plugin.json` has
   `<플러그인>:<이름>` 참조가 실제 스킬·에이전트·출력 스타일을 가리키는지,
   스킬·에이전트·출력 스타일의 frontmatter(`name`이 파일·디렉터리 이름과 같은지,
   `description`이 있는지), 셸 스크립트 문법, 보이지 않는 유니코드 문자를
-  확인하고 `claude` CLI가 있으면
+  확인하고 `shellcheck`와 `claude` CLI가 있으면 `shellcheck`와
   `claude plugin validate`도 돌립니다. CI도 `master` push와 pull request마다 같은
   스크립트를 실행합니다.
