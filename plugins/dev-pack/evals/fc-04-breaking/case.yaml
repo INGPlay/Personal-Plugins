@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: "fc-04-breaking"
-context:
-  scaffold_script: "./setup.sh"
