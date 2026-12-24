@@ -8,7 +8,7 @@
   "metadata": {
     "pluginRoot": "./plugins"
   },
-  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "openai-codex", "drawio"],
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official", "drawio"],
   "plugins": [
     {
       "name": "dev-pack",
@@ -34,19 +34,6 @@
       },
       "license": "MIT",
       "keywords": ["dev-pack", "bundle", "번들", "meta", "메타", "developer", "개발", "context7", "security", "playwright", "claude-md", "frontend-design", "drawio", "diagram", "다이어그램"],
-      "category": "productivity"
-    },
-    {
-      "name": "dlc",
-      "source": "./plugins/dlc",
-      "description": "외부 플러그인을 묶는 메타 플러그인. OpenAI의 codex 플러그인(codex@openai-codex)을 의존성으로 함께 설치한다. Meta-plugin that bundles external plugins; installing it pulls in OpenAI's codex plugin (codex@openai-codex).",
-      "version": "0.1.0",
-      "author": {
-        "name": "atker14",
-        "email": "atker14@gmail.com"
-      },
-      "license": "MIT",
-      "keywords": ["dlc", "codex", "openai", "meta", "bundle", "묶음", "메타"],
       "category": "productivity"
     },
     {

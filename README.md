@@ -37,7 +37,6 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 | --- | --- |
 | [`dev-pack`](#dev-pack) | 코드 변경 규칙과 커밋·README 작성·기술 문서 문체 스킬, 자문 서브에이전트, 한국어 출력 스타일 |
 | [`dev-pack-bundle`](#dev-pack-bundle) | `dev-pack`과 함께 쓰는 외부 플러그인을 한 번에 설치하는 메타 플러그인 |
-| [`dlc`](#dlc) | OpenAI `codex` 플러그인을 의존성으로 받아 오는 메타 플러그인 |
 | [`dev-env-windows`](#dev-env-windows) | Windows 11 + Git Bash 환경용 셸 규칙과 `PYTHONUTF8=1`을 세션 시작 시 적용하고 잘릴 길이의 Bash 명령을 차단하는 훅 |
 
 ### `dev-pack`
@@ -123,20 +122,6 @@ Claude Code에 이 마켓플레이스를 추가한 뒤 플러그인을 설치합
 /plugin install dev-pack-bundle@Personal-Plugins
 ```
 
-### `dlc`
-
-OpenAI의 `codex` 플러그인을 묶는 메타 플러그인입니다. 자체 스킬은 없고 설치하면
-`codex@openai-codex`를 의존성으로 함께 받아 옵니다.
-
-함께 설치되는 외부 플러그인:
-
-| 플러그인 | 마켓플레이스 |
-| --- | --- |
-| `codex` | `openai-codex` |
-
-설치 전에 codex 마켓플레이스를 먼저 추가해야 의존성이 해결됩니다
-(`/plugin marketplace add openai/codex-plugin-cc`).
-
 ### `dev-env-windows`
 
 Windows 11 + Git Bash 환경에 맞춰 Claude Code의 셸 사용 방식을 정하는
@@ -196,9 +181,6 @@ Personal-Plugins/
 │   ├── dev-pack-bundle/           # 메타 플러그인(dev-pack + 동반 플러그인, 스킬 없음)
 │   │   └── .claude-plugin/
 │   │       └── plugin.json        # 플러그인 매니페스트(의존성만)
-│   ├── dlc/                       # 메타 플러그인(codex 플러그인 묶음)
-│   │   └── .claude-plugin/
-│   │       └── plugin.json        # 플러그인 매니페스트(의존성만)
 │   └── dev-env-windows/           # 훅 플러그인(Windows + Git Bash 환경)
 │       ├── .claude-plugin/
 │       │   └── plugin.json        # 플러그인 매니페스트(hooks 선언)
@@ -225,15 +207,15 @@ Personal-Plugins/
 루트에서 **자동 검색**되고 `hooks/`와 `.mcp.json`은 각 플러그인의 `plugin.json`에
 직접 선언합니다.
 
-지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색), 평가 케이스(`evals/`)가 들어 있고 스킬이 없는 메타 플러그인 `dev-pack-bundle`과
-`dlc`가 `dependencies`로 다른 플러그인을 함께 설치합니다. `dev-pack-bundle`은 외부
+지금은 `dev-pack`에 스킬·서브에이전트와 출력 스타일(`output-styles/`, 자동 검색), 평가 케이스(`evals/`)가 들어 있고 스킬이 없는 메타 플러그인 `dev-pack-bundle`이
+`dependencies`로 다른 플러그인을 함께 설치합니다. `dev-pack-bundle`은 외부
 동반 플러그인을 `optionalDependencies`로 선언해 하나씩 끄거나 지울 수 있게 합니다.
 
 > **스킬과 의존성을 나눈 이유.** 스킬을 담은 플러그인에 `dependencies`까지
 > 선언하면 Claude Desktop(CCD/SDK)이 그 플러그인의 스킬을 조용히 빼 버립니다(CLI는
 > 해당 없음). 그래서 스킬은 `dev-pack`에만 두고 의존성은 두지 않았습니다.
 > `dev-pack`과 동반 플러그인을 끌어오는 `dependencies`는 스킬 없는 메타 플러그인
-> `dev-pack-bundle`이 맡습니다. `dlc`도 `codex`를 같은 방식으로 묶습니다.
+> `dev-pack-bundle`이 맡습니다.
 
 ---
 
